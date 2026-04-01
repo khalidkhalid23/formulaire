@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do you love me?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial;
+        background: linear-gradient(135deg, #8e2de2, #ff6ec4);
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(15px);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        color: white;
+        width: 300px;
+        position: relative;
+    }
+
+    h2 {
+        margin-bottom: 10px;
+    }
+
+    .btn {
+        display: block;
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 30px;
+        border: none;
+        width: 80%;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: white;
+        color: black;
+    }
+
+    .no {
+        background: crimson;
+        color: white;
+        position: absolute;
+        transition: 0.2s;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>❤️ 🤔 💕</h2>
+    <h2>Do you love me?</h2>
+
+    <button class="btn yes">Yes 😍</button>
+    <button class="btn no" id="noBtn">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const x = Math.random() * (window.innerWidth - btnWidth);
+    const y = Math.random() * (window.innerHeight - btnHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
